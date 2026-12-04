@@ -19,13 +19,9 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"></div>
 
-    {% set nav_items = [
-      ('home', 'Home'),
-      ('about', 'About'),
-      ('projects', 'Projects'),
-      ('testimonials', 'Reviews'),
-      ('contact', 'Contact'),
-    ] %}
+    {% set nav_items = [('home', 'Home'), ('about', 'About'), ('projects', 'Projects')]
+      + ([('testimonials', 'Reviews')] if SHOW_REVIEWS else [])
+      + [('contact', 'Contact')] %}
 
     <header class="site-header">
       <div class="container header-inner">

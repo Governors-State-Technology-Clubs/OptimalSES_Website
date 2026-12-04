@@ -240,9 +240,15 @@ PROJECTS = [
 ]
 
 
+# Reviews page is hidden until real client reviews are collected.
+# Set to True to show "Reviews" in the menus and re-enable /testimonials.
+SHOW_REVIEWS = False
+
+
 @app.context_processor
 def inject_site_content():
     return {
+        "SHOW_REVIEWS": SHOW_REVIEWS,
         "PHONE_DISPLAY": "(708) 769-9181",
         "PHONE_TEL": "+17087699181",
         "EMAIL": "info@optimalses.com",
@@ -274,6 +280,8 @@ def projects():
 
 @app.route("/testimonials")
 def testimonials():
+    if not SHOW_REVIEWS:
+        return redirect(url_for("home"))
     return render_template("testimonials.html", active_page="testimonials")
 
 @app.route("/contact", methods=["GET", "POST"])
