@@ -240,6 +240,60 @@ PROJECTS = [
 ]
 
 
+# Services shown on the home page and the /services page.
+# "quote_type" must be one of the project types accepted by the quote form.
+SERVICES = [
+    {
+        "slug": "new-construction",
+        "icon": "home",
+        "title": "New Construction",
+        "summary": "Ground-up residential and commercial builds, from site prep and framing to finish.",
+        "includes": ["Site preparation", "Foundations & framing", "Roofing & exterior", "Interior finishing"],
+        "quote_type": "New Construction",
+    },
+    {
+        "slug": "concrete",
+        "icon": "layers",
+        "title": "Concrete & Foundations",
+        "summary": "Footings, slabs, walkways and driveways, poured and finished to last for decades.",
+        "includes": ["Footings & foundations", "Garage & shed slabs", "Walkways & driveways", "Reinforced flatwork"],
+        "quote_type": "Other Specialty Service",
+    },
+    {
+        "slug": "asphalt",
+        "icon": "road",
+        "title": "Asphalt Paving",
+        "summary": "Parking lots and driveways: resurfacing, patching and sealing for a clean, safe surface.",
+        "includes": ["Resurfacing", "Patching & repair", "Sealcoating", "Commercial lots"],
+        "quote_type": "Other Specialty Service",
+    },
+    {
+        "slug": "garages",
+        "icon": "garage",
+        "title": "Garages & Structures",
+        "summary": "Detached garages and outdoor structures, including foundation, doors and electrical.",
+        "includes": ["Detached garages", "Overhead & service doors", "Lighting & outlets", "Decks & outdoor structures"],
+        "quote_type": "Outdoor Structure",
+    },
+    {
+        "slug": "renovations",
+        "icon": "hammer",
+        "title": "Renovations & Remodels",
+        "summary": "Kitchens, basements and whole-home updates that respect how you live.",
+        "includes": ["Kitchens & baths", "Basements", "Whole-home updates", "Repairs & upgrades"],
+        "quote_type": "Renovation",
+    },
+    {
+        "slug": "commercial",
+        "icon": "interior",
+        "title": "Commercial Build-Outs",
+        "summary": "Lobbies, offices and retail interiors delivered on schedule and on budget.",
+        "includes": ["Lobbies & reception areas", "Offices & retail", "Hospitality interiors", "Tenant improvements"],
+        "quote_type": "Commercial Building",
+    },
+]
+
+
 @app.context_processor
 def inject_site_content():
     return {
@@ -256,6 +310,7 @@ def home():
     return render_template(
         "index.html",
         active_page="home",
+        services=SERVICES,
         featured=[p for p in PROJECTS if p["featured"]],
     )
 
@@ -272,9 +327,14 @@ def projects():
         filters=PROJECT_FILTERS,
     )
 
+@app.route("/services")
+def services():
+    return render_template("services.html", active_page="services", services=SERVICES)
+
 @app.route("/testimonials")
 def testimonials():
-    return render_template("testimonials.html", active_page="testimonials")
+    # The old Reviews page was replaced by Services; keep old links working.
+    return redirect(url_for("services"), code=301)
 
 @app.route("/contact", methods=["GET", "POST"])
 @limiter.limit("10 per hour")

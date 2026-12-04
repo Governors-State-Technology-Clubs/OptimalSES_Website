@@ -22,8 +22,8 @@
     {% set nav_items = [
       ('home', 'Home'),
       ('about', 'About'),
+      ('services', 'Services'),
       ('projects', 'Projects'),
-      ('testimonials', 'Reviews'),
       ('contact', 'Contact'),
     ] %}
 
@@ -99,12 +99,9 @@
           <div class="footer-col">
             <h4>Services</h4>
             <ul>
-              <li>New Construction</li>
-              <li>Concrete &amp; Foundations</li>
-              <li>Asphalt Paving</li>
-              <li>Garages &amp; Structures</li>
-              <li>Renovations</li>
-              <li>Commercial Build-Outs</li>
+              {% for name, slug in [('New Construction','new-construction'), ('Concrete & Foundations','concrete'), ('Asphalt Paving','asphalt'), ('Garages & Structures','garages'), ('Renovations','renovations'), ('Commercial Build-Outs','commercial')] %}
+              <li><a href="{{ url_for('services') }}#{{ slug }}">{{ name }}</a></li>
+              {% endfor %}
             </ul>
           </div>
           <div class="footer-col footer-contact">

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block title %}Services | Optimal SES{% endblock %}
+{% block description %}New construction, concrete and foundations, asphalt paving, garages, renovations and commercial build-outs across the Chicago area. Free estimates. Se habla español.{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+{{ page_hero('Our services', 'Everything it takes to <span class="accent">build it right.</span>',
+  'One family-owned team for residential and commercial work, from breaking ground to the final walkthrough.',
+  'img/gallery/woodlawn-fourplex.jpg') }}
+
+<!-- Jump links -->
+<nav class="service-jump" aria-label="Jump to a service">
+  <div class="container">
+    {% for sv in services %}
+    <a href="#{{ sv.slug }}">{{ sv.title }}</a>
+    {% endfor %}
+  </div>
+</nav>
+
+<!-- Service details -->
+<section class="section">
+  <div class="container service-list">
+    {% for sv in services %}
+    <article class="service-detail reveal" id="{{ sv.slug }}">
+      <div class="service-detail-head">
+        <span class="service-num">0{{ loop.index }}</span>
+        <span class="service-icon">{{ icon(sv.icon) }}</span>
+      </div>
+      <div class="service-detail-body">
+        <h2 class="display h3">{{ sv.title }}</h2>
+        <p class="muted">{{ sv.summary }}</p>
+      </div>
+      <ul class="service-includes" aria-label="Includes">
+        {% for item in sv.includes %}
+        <li>{{ icon('check') }} {{ item }}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('quote', type=sv.quote_type) }}" class="link-arrow service-cta">Get a quote {{ icon('arrow') }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Who we work with -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Who we work with</span>
+      <h2 class="display h2">Homes, businesses <span class="accent">&amp; builders</span></h2>
+    </div>
+    {% set clients = [
+      ('home', 'Homeowners', 'Garages, walkways, driveways, renovations and new homes, explained clearly in English or Spanish.'),
+      ('building', 'Businesses', 'Parking lots, lobbies and build-outs scheduled around your hours so you can stay open.'),
+      ('clipboard', 'Developers & owners', 'Site prep, foundations and framing for multi-unit and residential developments.'),
+    ] %}
+    <div class="card-grid card-grid--3">
+      {% for ic, t, d in clients %}
+      <article class="card reveal" style="--d: {{ loop.index0 * 0.08 }}s">
+        <span class="service-icon">{{ icon(ic) }}</span>
+        <h3>{{ t }}</h3>
+        <p>{{ d }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="display h2">From first call to <span class="accent">final walkthrough</span></h2>
+    </div>
+    {% set steps = [
+      ('Free consultation', 'Call or send a request. We listen to what you need and visit the site.'),
+      ('Clear estimate', 'A detailed, written quote with scope and timeline, with no surprises later.'),
+      ('Quality build', 'Our crew gets to work and keeps you updated at every milestone.'),
+      ('Final walkthrough', 'We walk the finished job with you and make sure it is right.'),
+    ] %}
+    <div class="process">
+      {% for t, d in steps %}
+      <div class="step reveal" style="--d: {{ loop.index0 * 0.1 }}s">
+        <span class="step-num">0{{ loop.index }}</span>
+        <h3>{{ t }}</h3>
+        <p>{{ d }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--alt">
+  <div class="container split split--top">
+    <div class="split-body reveal">
+      <span class="eyebrow">Questions</span>
+      <h2 class="display h2">Good to <span class="accent">know.</span></h2>
+      <p class="lead">Don't see your question? Call {{ PHONE_DISPLAY }} or send us a message.</p>
+      <div><a href="{{ url_for('contact') }}" class="btn btn-ghost">Ask a Question</a></div>
+    </div>
+    {% set faqs = [
+      ('Are estimates free?', 'Yes. Send a quote request or give us a call and we will put together a written estimate at no cost and with no obligation.'),
+      ('Do you speak Spanish?', '¡Sí! Our team works with clients in English and Spanish, so you can talk through every detail in the language you prefer.'),
+      ('Are you licensed and insured?', 'Yes. Optimal SES is fully licensed and insured and meets state and local requirements.'),
+      ('What areas do you serve?', 'Chicago and the surrounding suburbs. If you are not sure whether we cover your area, just ask.'),
+      ('How long will my project take?', 'It depends on the size and scope. Your written estimate includes a timeline, and we keep you updated as work moves along.'),
+      ('Do you take commercial jobs?', 'Yes. We handle parking lots, interior build-outs and other commercial work for hotels, offices and retail.'),
+    ] %}
+    <div class="faq">
+      {% for q, a in faqs %}
+      <details class="faq-item reveal" style="--d: {{ loop.index0 * 0.05 }}s"{% if loop.first %} open{% endif %}>
+        <summary>{{ q }}<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
