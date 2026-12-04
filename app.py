@@ -85,6 +85,12 @@ else:
     app.config["MAIL_USE_TLS"] = True
 db.init_app(app)
 migrate = Migrate(app, db)
+
+# Create any missing tables on startup (no-op if they already exist).
+# The SQLite file is not committed to git, so a fresh checkout or deploy
+# starts without one.
+with app.app_context():
+    db.create_all()
 mail = Mail(app)
 
 # ===== SECURITY: CSRF PROTECTION =====
