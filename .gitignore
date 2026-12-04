@@ -138,8 +138,11 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Database files (local development only)
+# Database files (local development only, never commit form submissions)
 instance/*.log
+instance/*.db
+instance/*.sqlite
+*.db-journal
 # Virtual environment
 .venv/
 venv/
