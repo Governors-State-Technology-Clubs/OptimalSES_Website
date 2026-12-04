@@ -45,8 +45,9 @@
         <label for="projectType">Project type</label>
         <select id="projectType" name="projectType" required>
           <option value="">Select a project type</option>
+          {% set preselect = request.args.get('type', '') %}
           {% for opt in ['New Construction', 'Renovation', 'Commercial Building', 'Residential Home', 'Interior Remodel', 'Deck Installation', 'Outdoor Structure', 'Other Specialty Service'] %}
-          <option>{{ opt }}</option>
+          <option{% if opt == preselect %} selected{% endif %}>{{ opt }}</option>
           {% endfor %}
         </select>
       </div>

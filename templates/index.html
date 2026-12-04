@@ -62,24 +62,16 @@
       </p>
     </div>
 
-    {% set services = [
-      ('home', 'New Construction', 'Ground-up residential and commercial builds, from site prep and framing to finish.'),
-      ('layers', 'Concrete & Foundations', 'Footings, slabs, walkways and driveways, poured and finished to last for decades.'),
-      ('road', 'Asphalt Paving', 'Parking lots and driveways: resurfacing, patching and sealing for a clean, safe surface.'),
-      ('garage', 'Garages & Structures', 'Detached garages and outdoor structures, including foundation, doors and electrical.'),
-      ('hammer', 'Renovations & Remodels', 'Kitchens, basements and whole-home updates that respect how you live.'),
-      ('interior', 'Commercial Build-Outs', 'Lobbies, offices and retail interiors delivered on schedule and on budget.'),
-    ] %}
     <div class="services-grid">
-      {% for ic, title, text in services %}
-      <article class="service reveal" style="--d: {{ (loop.index0 % 3) * 0.08 }}s">
+      {% for sv in services %}
+      <a href="{{ url_for('services') }}#{{ sv.slug }}" class="service reveal" style="--d: {{ (loop.index0 % 3) * 0.08 }}s">
         <div class="service-top">
-          <span class="service-icon">{{ icon(ic) }}</span>
+          <span class="service-icon">{{ icon(sv.icon) }}</span>
           <span class="service-num">0{{ loop.index }}</span>
         </div>
-        <h3>{{ title }}</h3>
-        <p>{{ text }}</p>
-      </article>
+        <h3>{{ sv.title }}</h3>
+        <p>{{ sv.summary }}</p>
+      </a>
       {% endfor %}
     </div>
   </div>

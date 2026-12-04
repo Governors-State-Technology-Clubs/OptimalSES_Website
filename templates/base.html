@@ -19,9 +19,13 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"></div>
 
-    {% set nav_items = [('home', 'Home'), ('about', 'About'), ('projects', 'Projects')]
-      + ([('testimonials', 'Reviews')] if SHOW_REVIEWS else [])
-      + [('contact', 'Contact')] %}
+    {% set nav_items = [
+      ('home', 'Home'),
+      ('about', 'About'),
+      ('services', 'Services'),
+      ('projects', 'Projects'),
+      ('contact', 'Contact'),
+    ] %}
 
     <header class="site-header">
       <div class="container header-inner">
@@ -95,12 +99,9 @@
           <div class="footer-col">
             <h4>Services</h4>
             <ul>
-              <li>New Construction</li>
-              <li>Concrete &amp; Foundations</li>
-              <li>Asphalt Paving</li>
-              <li>Garages &amp; Structures</li>
-              <li>Renovations</li>
-              <li>Commercial Build-Outs</li>
+              {% for name, slug in [('New Construction','new-construction'), ('Concrete & Foundations','concrete'), ('Asphalt Paving','asphalt'), ('Garages & Structures','garages'), ('Renovations','renovations'), ('Commercial Build-Outs','commercial')] %}
+              <li><a href="{{ url_for('services') }}#{{ slug }}">{{ name }}</a></li>
+              {% endfor %}
             </ul>
           </div>
           <div class="footer-col footer-contact">
