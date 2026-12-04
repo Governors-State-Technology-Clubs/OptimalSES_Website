@@ -1,72 +1,61 @@
-{% extends "base.html" %} {% block title %}Get a Quote - Optimal SES{% endblock
-%} {% block content %}
-<section class="quote-section">
-  <div class="container">
-    <h1 class="page-title">Quote</h1>
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block title %}Get a Free Quote | Optimal SES{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+{% block cta %}{% endblock %}
 
-    <p style="text-align: center; color: #dcdcdc; margin-bottom: 1.5rem">
-      📞 ¡Hablamos español! Call us at (708) 769-9181 to discuss your project in
-      Spanish.
-    </p>
+{% block content %}
+{{ page_hero('Free estimate', 'Request a <span class="accent">quote.</span>',
+  'Tell us about your project. The more detail you share, the more accurate your estimate will be.') }}
 
-    <!-- Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %} {% if
-    messages %} {% for category, msg in messages %}
-    <div
-      style="padding: 12px 16px; margin-bottom: 16px; border-radius: 4px; text-align: center; {% if category == 'success' %}background: #28a745; color: white;{% else %}background: #dc3545; color: white;{% endif %}"
-    >
-      {{ msg }}
+<section class="section">
+  <div class="container form-layout">
+    <div class="reveal reveal--left">
+      <span class="eyebrow">What happens next</span>
+      <h2 class="display h2" style="margin-top: 1rem">Simple, clear, <span class="accent">no pressure.</span></h2>
+      <ol class="mini-steps">
+        <li><div><strong>We review your request</strong><p>Our team reads every detail and follows up soon.</p></div></li>
+        <li><div><strong>We talk it through</strong><p>A quick call or site visit to understand the scope.</p></div></li>
+        <li><div><strong>You get a written estimate</strong><p>Clear pricing and timeline, with no obligation.</p></div></li>
+      </ol>
+      <a class="info-item" href="tel:{{ PHONE_TEL }}" style="margin-top: 2rem">
+        <span class="info-icon">{{ icon('phone') }}</span>
+        <span><small>¡Hablamos español!</small><strong>Call {{ PHONE_DISPLAY }}</strong></span>
+      </a>
     </div>
-    {% endfor %} {% endif %} {% endwith %}
 
-    <form class="quote-form" method="post" action="{{ url_for('quote') }}">
-      <!-- ✅ CSRF TOKEN - REQUIRED FOR SECURITY -->
+    <form class="form-card reveal" style="--d: 0.1s" method="post" action="{{ url_for('quote') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-
+      <h2>Project details</h2>
       <div class="form-row">
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
-          <input id="fullName" type="text" name="fullName" required />
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" name="fullName" autocomplete="name" minlength="2" maxlength="100" placeholder="Your full name" required />
         </div>
-        <div class="form-group">
-          <label for="quoteEmail">Email</label>
-          <input id="quoteEmail" type="email" name="email" required />
+        <div class="field">
+          <label for="quotePhone">Phone</label>
+          <input id="quotePhone" type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="(708) 555-0123" required />
         </div>
       </div>
-
-      <div class="form-group">
-        <label for="quotePhone">Phone</label>
-        <input id="quotePhone" type="tel" name="phone" required />
+      <div class="field">
+        <label for="quoteEmail">Email</label>
+        <input id="quoteEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
       </div>
-
-      <div class="form-group">
-        <label for="projectType">Project Type</label>
+      <div class="field">
+        <label for="projectType">Project type</label>
         <select id="projectType" name="projectType" required>
-          <option value="">Select Project Type</option>
-          <option>New Construction</option>
-          <option>Renovation</option>
-          <option>Commercial Building</option>
-          <option>Residential Home</option>
-          <option>Interior Remodel</option>
-          <option>Deck Installation</option>
-          <option>Outdoor Structure</option>
-          <option>Other Specialty Service</option>
+          <option value="">Select a project type</option>
+          {% for opt in ['New Construction', 'Renovation', 'Commercial Building', 'Residential Home', 'Interior Remodel', 'Deck Installation', 'Outdoor Structure', 'Other Specialty Service'] %}
+          <option>{{ opt }}</option>
+          {% endfor %}
         </select>
       </div>
-
-      <div class="form-group">
-        <label for="projectDetails">Project Details</label>
-        <textarea
-          id="projectDetails"
-          name="projectDetails"
-          rows="7"
-          required
-        ></textarea>
+      <div class="field">
+        <label for="projectDetails">Project details</label>
+        <textarea id="projectDetails" name="projectDetails" rows="7" minlength="10" maxlength="5000" placeholder="Location, size, timeline, budget range, anything that helps us understand the job." required></textarea>
       </div>
-
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Request a Quote</button>
-      </div>
+      <button type="submit" class="btn btn-primary btn-block">Request My Free Quote {{ icon('arrow', 'arrow') }}</button>
+      <p class="form-note">Free and no obligation.</p>
     </form>
   </div>
 </section>

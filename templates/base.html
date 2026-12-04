@@ -1,94 +1,131 @@
+{% from "_macros.html" import icon, flashes %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Optimal SES{% endblock %}</title>
+    <meta name="description" content="{% block description %}Optimal SES is a family-owned construction company serving the Chicago area: new construction, concrete, asphalt, garages and renovations. Se habla español.{% endblock %}" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" href="{{ url_for('static', filename='img/optimal-logo.png') }}" />
 
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}"
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script>document.documentElement.classList.add("js");</script>
   </head>
-  <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-      <input type="checkbox" id="nav-toggle-checkbox" />
-      <div class="nav-container">
-        <a href="{{ url_for('home') }}" class="nav-logo">
-          <img src="{{ url_for('static', filename='img/optimal-logo.png') }}" alt="Optimal SES Logo" class="nav-logo-img" />
+  <body class="{% block body_class %}no-hero{% endblock %}">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    {% set nav_items = [
+      ('home', 'Home'),
+      ('about', 'About'),
+      ('projects', 'Projects'),
+      ('testimonials', 'Reviews'),
+      ('contact', 'Contact'),
+    ] %}
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="{{ url_for('home') }}" class="brand" aria-label="Optimal SES home">
+          <img src="{{ url_for('static', filename='img/optimal-logo.png') }}" alt="Optimal SES" width="839" height="329" />
         </a>
 
-        <div class="nav-menu" id="navMenu">
-          <a
-            href="{{ url_for('home') }}"
-            class="nav-link {% if active_page=='home' %}active{% endif %}"
-            >Home</a
-          >
-          <a
-            href="{{ url_for('about') }}"
-            class="nav-link {% if active_page=='about' %}active{% endif %}"
-            >About</a
-          >
-          <a
-            href="{{ url_for('projects') }}"
-            class="nav-link {% if active_page=='projects' %}active{% endif %}"
-            >Projects</a
-          >
-          <a
-            href="{{ url_for('testimonials') }}"
-            class="nav-link {% if active_page=='testimonials' %}active{% endif %}"
-            >Testimonials</a
-          >
-          <a
-            href="{{ url_for('contact') }}"
-            class="nav-link {% if active_page=='contact' %}active{% endif %}"
-            >Contact</a
-          >
-          <a
-            href="{{ url_for('quote') }}"
-            class="nav-link nav-cta {% if active_page=='quote' %}active{% endif %}"
-            >Quote</a
-          >
-        </div>
+        <nav class="nav" aria-label="Main">
+          {% for endpoint, label in nav_items %}
+          <a href="{{ url_for(endpoint) }}" class="nav-link {% if active_page == endpoint %}active{% endif %}"{% if active_page == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
 
-        <label for="nav-toggle-checkbox" class="nav-toggle">
-          <span></span>
-          <span></span>
-          <span></span>
-        </label>
+        <div class="header-actions">
+          <a href="tel:{{ PHONE_TEL }}" class="header-phone">{{ icon('phone') }}{{ PHONE_DISPLAY }}</a>
+          <a href="{{ url_for('quote') }}" class="btn btn-primary btn-sm">Free Quote</a>
+          <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
 
-    <main>{% block content %}{% endblock %}</main>
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <nav aria-label="Mobile">
+        {% for endpoint, label in nav_items + [('quote', 'Free Quote')] %}
+        <a href="{{ url_for(endpoint) }}" class="m-link {% if active_page == endpoint %}active{% endif %}"><small>0{{ loop.index }}</small>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="mobile-nav-foot">
+        <a href="tel:{{ PHONE_TEL }}">{{ PHONE_DISPLAY }}</a>
+        <a href="mailto:{{ EMAIL }}">{{ EMAIL }}</a>
+        <span>¡Hablamos español!</span>
+      </div>
+    </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-content">
-          <div class="footer-logo">
-            <div class="logo-icon">🏗</div>
-            <span class="logo-text">OPTIMAL SES</span>
+    {{ flashes() }}
+
+    <main id="main">{% block content %}{% endblock %}</main>
+
+    {% block cta %}
+    <section class="cta">
+      <div class="container cta-inner">
+        <div class="reveal">
+          <h2 class="display">Let's build<br />something solid.</h2>
+          <p>Tell us about your project and get a free, no-pressure estimate. We answer in English or Spanish.</p>
+        </div>
+        <div class="cta-actions reveal" style="--d: 0.15s">
+          <a href="{{ url_for('quote') }}" class="btn btn-dark">Get a Free Quote {{ icon('arrow', 'arrow') }}</a>
+          <a href="tel:{{ PHONE_TEL }}" class="btn btn-line">Call {{ PHONE_DISPLAY }}</a>
+        </div>
+      </div>
+    </section>
+    {% endblock %}
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="{{ url_for('static', filename='img/optimal-logo.png') }}" alt="Optimal SES" width="839" height="329" loading="lazy" />
+            <p>Family-owned general contracting and specialty construction for homes and businesses across the Chicago area.</p>
           </div>
-          <div class="footer-links">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('about') }}">About</a>
-            <a href="{{ url_for('projects') }}">Projects</a>
-            <a href="{{ url_for('testimonials') }}">Testimonials</a>
-            <a href="{{ url_for('contact') }}">Contact</a>
-            <a href="{{ url_for('quote') }}">Quote</a>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              {% for endpoint, label in nav_items + [('quote', 'Free Quote')] %}
+              <li><a href="{{ url_for(endpoint) }}">{{ label }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li>New Construction</li>
+              <li>Concrete &amp; Foundations</li>
+              <li>Asphalt Paving</li>
+              <li>Garages &amp; Structures</li>
+              <li>Renovations</li>
+              <li>Commercial Build-Outs</li>
+            </ul>
+          </div>
+          <div class="footer-col footer-contact">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:{{ PHONE_TEL }}">{{ PHONE_DISPLAY }}</a></li>
+              <li><a href="mailto:{{ EMAIL }}">{{ EMAIL }}</a></li>
+              <li>Serving Chicago &amp; the surrounding suburbs</li>
+              <li><span class="lang-pill">{{ icon('globe') }} Se habla español</span></li>
+            </ul>
           </div>
         </div>
-        <div class="footer-bottom">
-          <p>&copy; GSU SWE Club. All rights reserved.</p>
-        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">OPTIMAL SES</div>
+      <div class="container footer-bottom">
+        <span>&copy; <span data-year></span> Optimal SES. All rights reserved.</span>
+        <span>Website by the GSU Software Engineering Club</span>
       </div>
     </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
   </body>
 </html>

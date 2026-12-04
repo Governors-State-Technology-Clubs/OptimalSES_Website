@@ -1,59 +1,60 @@
-{% extends "base.html" %} {% block title %}Contact Us - Optimal SES{% endblock
-%} {% block content %}
-<section class="contact-section">
-  <div class="container">
-    <h1 class="page-title">Get in Touch</h1>
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block title %}Contact Us | Optimal SES{% endblock %}
+{% block body_class %}has-hero{% endblock %}
 
-    <!-- Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %} {% if
-    messages %} {% for category, msg in messages %}
-    <div
-      style="padding: 12px 16px; margin-bottom: 16px; border-radius: 4px; text-align: center; {% if category == 'success' %}background: #28a745; color: white;{% else %}background: #dc3545; color: white;{% endif %}"
-    >
-      {{ msg }}
+{% block content %}
+{{ page_hero('Get in touch', "Let's <span class=\"accent\">talk.</span>",
+  'Questions, ideas or a project in mind? Call, email or send a message and our team will get back to you soon.') }}
+
+<section class="section">
+  <div class="container form-layout">
+    <div class="reveal reveal--left">
+      <span class="eyebrow">Reach us directly</span>
+      <h2 class="display h2" style="margin-top: 1rem">We pick up <span class="accent">the phone.</span></h2>
+      <div class="info-list">
+        <a class="info-item" href="tel:{{ PHONE_TEL }}">
+          <span class="info-icon">{{ icon('phone') }}</span>
+          <span><small>Call us</small><strong>{{ PHONE_DISPLAY }}</strong></span>
+        </a>
+        <a class="info-item" href="mailto:{{ EMAIL }}">
+          <span class="info-icon">{{ icon('mail') }}</span>
+          <span><small>Email</small><strong>{{ EMAIL }}</strong></span>
+        </a>
+        <div class="info-item">
+          <span class="info-icon">{{ icon('globe') }}</span>
+          <span><small>Languages</small><strong>English &amp; Español</strong></span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">{{ icon('pin') }}</span>
+          <span><small>Service area</small><strong>Chicago &amp; surrounding suburbs</strong></span>
+        </div>
+      </div>
     </div>
-    {% endfor %} {% endif %} {% endwith %}
 
-    <div class="contact-info">
-      <div class="contact-item">
-        <span class="contact-icon">✉</span>
-        <span>info@optimalses.com</span>
-      </div>
-      <div class="contact-item">
-        <span class="contact-icon">📞</span>
-        <span>(708) 769-9181</span>
-      </div>
-      <div class="contact-item">
-        <span class="contact-icon">🗣️</span>
-        <span>We speak Spanish</span>
-      </div>
-    </div>
-
-    <form class="contact-form" method="post" action="{{ url_for('contact') }}">
-      <!-- ✅ CSRF TOKEN - REQUIRED FOR SECURITY -->
+    <form class="form-card reveal" style="--d: 0.1s" method="post" action="{{ url_for('contact') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input id="name" type="text" name="name" required />
+      <h2>Send a message</h2>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" name="name" autocomplete="name" minlength="2" maxlength="100" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="opt">(optional)</span></label>
+          <input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="(708) 555-0123" />
+        </div>
       </div>
-
-      <div class="form-group">
+      <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" required />
+        <input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
       </div>
-
-      <div class="form-group">
-        <label for="phone">Phone</label>
-        <input id="phone" type="tel" name="phone" />
-      </div>
-
-      <div class="form-group">
+      <div class="field">
         <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
+        <textarea id="message" name="message" rows="6" minlength="10" maxlength="5000" placeholder="How can we help?" required></textarea>
       </div>
-
-      <button type="submit" class="btn btn-primary">Send Message</button>
+      <button type="submit" class="btn btn-primary btn-block">Send Message {{ icon('arrow', 'arrow') }}</button>
+      <p class="form-note">Need a price? <a href="{{ url_for('quote') }}" class="accent">Request a free quote</a> instead.</p>
     </form>
   </div>
 </section>
