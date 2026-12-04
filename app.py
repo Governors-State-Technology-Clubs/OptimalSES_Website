@@ -43,9 +43,12 @@ INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
 
 
+# Default to an absolute path so SQLite always finds instance/app.db.
+# (A relative "sqlite:///instance/app.db" is resolved inside Flask's instance
+# folder, i.e. instance/instance/app.db, which does not exist.)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
     "DATABASE_URL",
-    "sqlite:///instance/app.db"
+    f"sqlite:///{INSTANCE_DIR / 'app.db'}"
 )
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_pre_ping": True,
