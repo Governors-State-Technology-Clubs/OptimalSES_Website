@@ -1,126 +1,166 @@
-{% extends "base.html" %} {% block title %}Optimal SES - Full-Service
-Construction{% endblock %} {% block content %}
+{% extends "base.html" %}
+{% from "_macros.html" import icon, project_card, lightbox %}
+{% block title %}Optimal SES | Full-Service Construction in Chicago{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+<!-- ===== Hero ===== -->
 <section class="hero">
-  <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}"
-  />
-  <div class="hero-content">
-    <h1 class="hero-title">FULL-SERVICE<br />CONSTRUCTION</h1>
-    <p class="hero-subtitle">GENERAL CONTRACTING &amp; SPECIALTY</p>
-    <a href="{{ url_for('quote') }}" class="btn btn-primary">Get a Quote</a>
+  <div class="hero-media">
+    <img src="{{ url_for('static', filename='img/gallery/homan.jpg') }}" alt="" fetchpriority="high" />
   </div>
-
-  <div class="hero-cards">
-    <div class="service-card">
-      <div class="card-icon">🧱</div>
-      <h3>GENERAL<br />CONTRACTING</h3>
-      <p>Comprehensive construction services from start to finish.</p>
-    </div>
-    <div class="service-card">
-      <div class="card-icon">⚙️</div>
-      <h3>SPECIALTY<br />SERVICES</h3>
-      <p>Specialized solutions tailored to unique project needs.</p>
-    </div>
-    <div class="service-card">
-      <div class="card-icon">📞</div>
-      <h3>CONTACT US</h3>
-      <p>Get in touch with our team. We speak English & Spanish.</p>
-    </div>
-  </div>
-</section>
-
-<section class="gallery-section">
   <div class="container">
-    <h2 class="section-title">Our Work</h2>
-    <p class="gallery-intro">
-      From asphalt resurfacing and concrete foundations to full new construction,
-      every job we take on is built to last. See it for yourself below.
-    </p>
+    <div class="hero-content">
+      <span class="eyebrow fade-up" style="--d: 0.05s">Family-owned &middot; Chicago area</span>
+      <h1 class="display h1 hero-title">
+        <span class="line"><span>Built right.</span></span>
+        <span class="line"><span class="accent">Built to last.</span></span>
+      </h1>
+      <p class="lead fade-up" style="--d: 0.45s">
+        General contracting and specialty construction for homes and businesses:
+        new builds, concrete, asphalt, garages and renovations, done with care from
+        the first estimate to the final walkthrough.
+      </p>
+      <div class="hero-actions fade-up" style="--d: 0.6s">
+        <a href="{{ url_for('quote') }}" class="btn btn-primary">Get a Free Quote {{ icon('arrow', 'arrow') }}</a>
+        <a href="{{ url_for('projects') }}" class="btn btn-ghost">See Our Work</a>
+      </div>
+      <ul class="hero-badges fade-up" style="--d: 0.75s">
+        <li>{{ icon('shield') }} Licensed &amp; insured</li>
+        <li>{{ icon('building') }} Residential &amp; commercial</li>
+        <li>{{ icon('globe') }} English &amp; Español</li>
+      </ul>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true">Scroll</span>
+</section>
 
-    <!-- Latest 4 projects — 2×2 grid -->
-    <div class="gallery-grid gallery-grid--2col">
+<!-- ===== Marquee ===== -->
+{% set ticker = ['New Construction', 'Concrete & Foundations', 'Asphalt Paving', 'Garages', 'Renovations', 'Commercial Build-Outs', 'Se Habla Español'] %}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+    <div class="marquee-group">
+      {% for t in ticker %}<span>{{ t }}</span>{% endfor %}
+      {% for t in ticker %}<span>{{ t }}</span>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
 
-      <article class="gallery-card">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/comfortinn-asphalt.jpg') }}"
-            alt="Asphalt resurfacing at Comfort Inn parking lot"
-            loading="lazy"
-          />
+<!-- ===== Services ===== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="reveal">
+        <span class="eyebrow">What we do</span>
+        <h2 class="display h2" style="margin-top: 1rem">One crew.<br /><span class="outline-text">Start to finish.</span></h2>
+      </div>
+      <p class="lead reveal" style="--d: 0.1s; max-width: 42ch">
+        From breaking ground to the final coat of sealer, we handle the whole job,
+        so you have one team to call and one team accountable.
+      </p>
+    </div>
+
+    {% set services = [
+      ('home', 'New Construction', 'Ground-up residential and commercial builds, from site prep and framing to finish.'),
+      ('layers', 'Concrete & Foundations', 'Footings, slabs, walkways and driveways, poured and finished to last for decades.'),
+      ('road', 'Asphalt Paving', 'Parking lots and driveways: resurfacing, patching and sealing for a clean, safe surface.'),
+      ('garage', 'Garages & Structures', 'Detached garages and outdoor structures, including foundation, doors and electrical.'),
+      ('hammer', 'Renovations & Remodels', 'Kitchens, basements and whole-home updates that respect how you live.'),
+      ('interior', 'Commercial Build-Outs', 'Lobbies, offices and retail interiors delivered on schedule and on budget.'),
+    ] %}
+    <div class="services-grid">
+      {% for ic, title, text in services %}
+      <article class="service reveal" style="--d: {{ (loop.index0 % 3) * 0.08 }}s">
+        <div class="service-top">
+          <span class="service-icon">{{ icon(ic) }}</span>
+          <span class="service-num">0{{ loop.index }}</span>
         </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">Asphalt</span>
-          <h3 class="gallery-card-title">Comfort Inn Parking Lot</h3>
-          <p class="gallery-card-desc">
-            Full asphalt resurfacing and sealing for a commercial hotel parking
-            lot, restoring a safe and professional surface.
-          </p>
-        </div>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
       </article>
-
-      <article class="gallery-card">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/comfortinn-reception.jpg') }}"
-            alt="Interior construction work at Comfort Inn"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">New Construction</span>
-          <h3 class="gallery-card-title">Comfort Inn Interior Build-Out</h3>
-          <p class="gallery-card-desc">
-            Interior construction and finishing for a hotel lobby and reception
-            area, completed on schedule and on budget.
-          </p>
-        </div>
-      </article>
-
-      <article class="gallery-card">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/ford-heights-development.jpg') }}"
-            alt="Residential development site in Ford Heights"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">New Construction</span>
-          <h3 class="gallery-card-title">Ford Heights Development</h3>
-          <p class="gallery-card-desc">
-            Site preparation and development for a residential construction
-            project in Ford Heights, IL.
-          </p>
-        </div>
-      </article>
-
-      <article class="gallery-card">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/homan.jpg') }}"
-            alt="Asphalt and surface work on Homan Avenue"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">Asphalt</span>
-          <h3 class="gallery-card-title">Homan Avenue Project</h3>
-          <p class="gallery-card-desc">
-            Full 22x20 detached 2-car garage construction including a new foundation, reinforced concrete floor, overhead door, service door, windows, and required electrical work. 
-            Built with gravel base, wire mesh, interior and exterior lighting, and outlets.
-          </p>
-        </div>
-      </article>
-
-    </div><!-- /gallery-grid -->
-
-    <div class="cta-box">
-      <h3>See All Our Projects</h3>
-      <a href="{{ url_for('projects') }}" class="btn btn-primary">
-        View All Projects
-      </a>
+      {% endfor %}
     </div>
   </div>
 </section>
+
+<!-- ===== Featured work ===== -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="reveal">
+        <span class="eyebrow">Recent work</span>
+        <h2 class="display h2" style="margin-top: 1rem">Proof is in<br />the <span class="accent">pour.</span></h2>
+      </div>
+      <a href="{{ url_for('projects') }}" class="link-arrow reveal" style="--d: 0.1s">All projects {{ icon('arrow') }}</a>
+    </div>
+    <div class="work-grid">
+      {% for p in featured %}
+        {{ project_card(p, delay=(loop.index0 % 2) * 0.1) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why us ===== -->
+<section class="section">
+  <div class="container split">
+    <div class="split-media reveal reveal--left">
+      <div class="frame reveal-img">
+        <img src="{{ url_for('static', filename='img/gallery/woodlawn-fourplex.jpg') }}" alt="Finished fourplex in Woodlawn with new concrete walkway" loading="lazy" />
+      </div>
+      <div class="badge"><strong>100%</strong><span>Family-owned</span></div>
+    </div>
+    <div class="split-body">
+      <span class="eyebrow reveal">Why Optimal SES</span>
+      <h2 class="display h2 reveal" style="--d: 0.05s">We treat your project like <span class="accent">our own home.</span></h2>
+      <p class="lead reveal" style="--d: 0.1s">
+        We're a Latino, family-run company. That means straight answers, people
+        who show up when they say they will, and work we're proud to put our name on.
+      </p>
+      <div class="pillars">
+        {% set pillars = [
+          ('shield', 'Licensed & insured', 'Fully licensed and insured, meeting all state and local requirements.'),
+          ('chat', 'Clear communication', 'You always know what is happening, what it costs and what comes next.'),
+          ('globe', 'Bilingual team', 'Talk through every detail in English or Spanish, whichever you prefer.'),
+          ('family', 'Family values', 'Long-term relationships with clients, crews and the communities we build in.'),
+        ] %}
+        {% for ic, t, d in pillars %}
+        <div class="pillar reveal" style="--d: {{ 0.1 + loop.index0 * 0.07 }}s">
+          <span class="pillar-icon">{{ icon(ic) }}</span>
+          <div><h3>{{ t }}</h3><p>{{ d }}</p></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Process ===== -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="display h2">From first call to <span class="accent">final walkthrough</span></h2>
+    </div>
+    {% set steps = [
+      ('Free consultation', 'Call or send a request. We listen to what you need and visit the site.'),
+      ('Clear estimate', 'A detailed, written quote with scope and timeline, with no surprises later.'),
+      ('Quality build', 'Our crew gets to work and keeps you updated at every milestone.'),
+      ('Final walkthrough', 'We walk the finished job with you and make sure it is right.'),
+    ] %}
+    <div class="process">
+      {% for t, d in steps %}
+      <div class="step reveal" style="--d: {{ loop.index0 * 0.1 }}s">
+        <span class="step-num">0{{ loop.index }}</span>
+        <h3>{{ t }}</h3>
+        <p>{{ d }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ lightbox() }}
 {% endblock %}

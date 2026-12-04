@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Something Went Wrong | Optimal SES{% endblock %}
+{% block cta %}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div>
+    <div class="error-code fade-up" style="--d: 0s">500</div>
+    <h1 class="display h2 fade-up" style="--d: 0.15s; margin-top: 1rem">Something went <span class="accent">wrong.</span></h1>
+    <p class="lead fade-up" style="--d: 0.25s; margin: 1rem auto 0">We hit a snag on our end. Please try again, or call us at {{ PHONE_DISPLAY }}.</p>
+    <div class="actions fade-up" style="--d: 0.35s">
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Back to Home {{ icon('arrow', 'arrow') }}</a>
+      <a href="tel:{{ PHONE_TEL }}" class="btn btn-ghost">Call Us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

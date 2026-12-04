@@ -1,171 +1,35 @@
-{% extends "base.html" %} {% block title %}Our Projects - Optimal SES{% endblock
-%} {% block content %}
-<section class="gallery-section">
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero, project_card, lightbox %}
+{% block title %}Our Projects | Optimal SES{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+{{ page_hero('Our work', 'Built to <span class="accent">last.</span>',
+  'From asphalt resurfacing and concrete foundations to full new construction, see the jobs we have delivered across Chicagoland. Tap any project to view it larger.',
+  'img/gallery/comfortinn-asphalt.jpg') }}
+
+<section class="section">
   <div class="container">
-    <h1 class="page-title">Our Work</h1>
-    <p class="gallery-intro">
-      From asphalt resurfacing and concrete foundations to full new construction,
-      every job we take on is built to last. See it for yourself below.
+    <!-- To add a project or category, edit PROJECTS / PROJECT_FILTERS in app.py -->
+    <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All<span class="count">{{ projects|length }}</span></button>
+      {% for key, label in filters %}
+      {% set n = projects|selectattr('category', 'equalto', key)|list|length %}
+      <button type="button" class="filter-btn" data-filter="{{ key }}" aria-pressed="false">{{ label }}<span class="count">{{ n }}</span></button>
+      {% endfor %}
+    </div>
+
+    <div class="projects-grid">
+      {% for p in projects %}
+        {{ project_card(p, delay=(loop.index0 % 3) * 0.08) }}
+      {% endfor %}
+    </div>
+
+    <p class="empty-state" id="projectsEmpty" aria-live="polite">
+      No projects in this category yet. Check back soon.
     </p>
-
-    <!-- Filter Buttons -->
-    <!-- To add a new category: add a button with data-filter="your-category"
-         then add data-category="your-category" to the matching cards below -->
-    <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="asphalt">Asphalt</button>
-      <button class="filter-btn" data-filter="concrete">Concrete</button>
-      <button class="filter-btn" data-filter="foundations">Foundations</button>
-      <button class="filter-btn" data-filter="new-construction">New Construction</button>
-    </div>
-
-    <!-- Project Grid -->
-    <!-- HOW TO ADD A NEW CARD:
-         1. Copy one <article class="gallery-card"> block below.
-         2. Change data-category to match a filter button (e.g. "asphalt").
-         3. Update the image src, alt text, title, and description.
-         4. Drop the image into static/img/gallery/ and use its filename. -->
-    <div class="gallery-grid" id="galleryGrid">
-
-      <!-- Card: Comfort Inn Asphalt -->
-      <article class="gallery-card" data-category="asphalt">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/comfortinn-asphalt.jpg') }}"
-            alt="Asphalt resurfacing at Comfort Inn parking lot"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">Asphalt</span>
-          <h3 class="gallery-card-title">Comfort Inn Parking Lot</h3>
-          <p class="gallery-card-desc">
-            Full asphalt resurfacing and sealing for a commercial hotel parking
-            lot, restoring a safe and professional surface.
-          </p>
-        </div>
-      </article>
-
-      <!-- Card: Comfort Inn Interior -->
-      <!-- NOTE: Consider renaming comfortinn-reception.jpg → comfortinn-interior.jpg -->
-      <article class="gallery-card" data-category="new-construction">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/comfortinn-reception.jpg') }}"
-            alt="Interior construction work at Comfort Inn"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">New Construction</span>
-          <h3 class="gallery-card-title">Comfort Inn Interior Build-Out</h3>
-          <p class="gallery-card-desc">
-            Interior construction and finishing for a hotel lobby and reception
-            area, completed on schedule and on budget.
-          </p>
-        </div>
-      </article>
-
-      <!-- Card: Ford Heights Development -->
-      <article class="gallery-card" data-category="new-construction">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/ford-heights-development.jpg') }}"
-            alt="Residential development site in Ford Heights"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">New Construction</span>
-          <h3 class="gallery-card-title">Ford Heights Development</h3>
-          <p class="gallery-card-desc">
-            Site preparation and development for a residential construction
-            project in Ford Heights, IL.
-          </p>
-        </div>
-      </article>
-
-      <!-- Card: Homan Project -->
-      <!-- NOTE: Consider renaming homan.jpg to something descriptive,
-           e.g. homan-ave-asphalt.jpg, once you know what the photo shows -->
-      <article class="gallery-card" data-category="asphalt">
-        <div class="gallery-img-wrap">
-          <img
-            src="{{ url_for('static', filename='img/gallery/homan.jpg') }}"
-            alt="Asphalt and surface work on Homan Avenue"
-            loading="lazy"
-          />
-        </div>
-        <div class="gallery-card-info">
-          <span class="gallery-tag">New Construction</span>
-          <h3 class="gallery-card-title">Homan Avenue Project</h3>
-          <p class="gallery-card-desc">
-            Full 22x20 detached 2-car garage construction including a new foundation, reinforced concrete floor, overhead door, service door, windows, and required electrical work. Built with gravel base, wire mesh, interior and exterior lighting, and outlets.
-          </p>
-        </div>
-      </article>
-      
-       <!-- Card: Woodlawn Fourplex Development -->
-       <article class="gallery-card" data-category="concrete">
-         <div class="gallery-img-wrap">
-           <img
-             src="{{ url_for('static', filename='img/gallery/woodlawn-fourplex.jpg') }}"
-             alt="Concrete foundation work for Woodlawn fourplex development"
-             loading="lazy"
-           />
-         </div>
-         <div class="gallery-card-info">
-           <span class="gallery-tag">Concrete</span>
-           <h3 class="gallery-card-title">Woodlawn Fourplex Development</h3>
-           <p class="gallery-card-desc">
-             Concrete foundation and slab work for a new fourplex residential
-             development in the Woodlawn neighborhood of Chicago.
-           </p>
-         </div>
-      </article>
-
-    </div>
-    <!-- /gallery-grid -->
-
-    <!-- Shown when a filter has no matching cards -->
-    <p class="gallery-empty" id="galleryEmpty" aria-live="polite">
-      No projects in this category yet — check back soon.
-    </p>
-
-    <div class="cta-box">
-      <h3>Ready to Start Your Project?</h3>
-      <a href="{{ url_for('quote') }}" class="btn btn-primary">
-        Request a Free Estimate
-      </a>
-    </div>
   </div>
 </section>
 
-<!-- Filter Script -->
-<script>
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var cards = document.querySelectorAll(".gallery-card");
-  var emptyMsg = document.getElementById("galleryEmpty");
-
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      filterBtns.forEach(function (b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-
-      var filter = btn.getAttribute("data-filter");
-      var visible = 0;
-
-      cards.forEach(function (card) {
-        if (filter === "all" || card.getAttribute("data-category") === filter) {
-          card.style.display = "";
-          visible++;
-        } else {
-          card.style.display = "none";
-        }
-      });
-
-      emptyMsg.style.display = visible === 0 ? "block" : "none";
-    });
-  });
-</script>
+{{ lightbox() }}
 {% endblock %}

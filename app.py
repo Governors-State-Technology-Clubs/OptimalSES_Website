@@ -166,11 +166,89 @@ def validate_contact_submission(name, email, phone, message):
 
     return errors
 
+# ===== SITE CONTENT =====
+# To add a project: drop the photo in static/img/gallery/ and add an entry here.
+# "category" must match one of PROJECT_FILTERS below. "featured" shows it on the home page.
+PROJECT_FILTERS = [
+    ("asphalt", "Asphalt"),
+    ("concrete", "Concrete"),
+    ("new-construction", "New Construction"),
+    ("interiors", "Interiors"),
+]
+
+PROJECTS = [
+    {
+        "title": "Homan Avenue Garage",
+        "image": "homan.jpg",
+        "category": "new-construction",
+        "tag": "New Construction",
+        "alt": "Crew framing a detached two-car garage on a new concrete slab",
+        "desc": "Full 22x20 detached 2-car garage: new foundation, reinforced concrete floor "
+                "over gravel and wire mesh, overhead and service doors, windows, and interior "
+                "and exterior electrical.",
+        "featured": True,
+    },
+    {
+        "title": "Comfort Inn Parking Lot",
+        "image": "comfortinn-asphalt.jpg",
+        "category": "asphalt",
+        "tag": "Asphalt",
+        "alt": "Asphalt resurfacing underway at the Comfort Inn parking lot",
+        "desc": "Full asphalt resurfacing and sealing for a commercial hotel parking lot, "
+                "restoring a safe and professional surface.",
+        "featured": True,
+    },
+    {
+        "title": "Comfort Inn Interior Build-Out",
+        "image": "comfortinn-reception.jpg",
+        "category": "interiors",
+        "tag": "Interior Build-Out",
+        "alt": "Finished hotel reception desk and feature wall at Comfort Inn",
+        "desc": "Interior construction and finishing for a hotel lobby and reception area, "
+                "completed on schedule and on budget.",
+        "featured": True,
+    },
+    {
+        "title": "Woodlawn Fourplex",
+        "image": "woodlawn-fourplex.jpg",
+        "category": "concrete",
+        "tag": "Concrete",
+        "alt": "New concrete walkway poured beside a finished fourplex in Woodlawn",
+        "desc": "Concrete foundation and slab work for a new fourplex residential development "
+                "in the Woodlawn neighborhood of Chicago.",
+        "featured": True,
+    },
+    {
+        "title": "Ford Heights Development",
+        "image": "ford-heights-development.jpg",
+        "category": "new-construction",
+        "tag": "New Construction",
+        "alt": "Wrapped wood framing and roof trusses on a residential site in Ford Heights",
+        "desc": "Site preparation and development for a residential construction project "
+                "in Ford Heights, IL.",
+        "featured": False,
+    },
+]
+
+
+@app.context_processor
+def inject_site_content():
+    return {
+        "PHONE_DISPLAY": "(708) 769-9181",
+        "PHONE_TEL": "+17087699181",
+        "EMAIL": "info@optimalses.com",
+    }
+
+
 # ===== ROUTES =====
 
 @app.route("/")
 def home():
-    return render_template("index.html", active_page="home")
+    return render_template(
+        "index.html",
+        active_page="home",
+        featured=[p for p in PROJECTS if p["featured"]],
+    )
 
 @app.route("/about")
 def about():
@@ -178,7 +256,12 @@ def about():
 
 @app.route("/projects")
 def projects():
-    return render_template("projects.html", active_page="projects")
+    return render_template(
+        "projects.html",
+        active_page="projects",
+        projects=PROJECTS,
+        filters=PROJECT_FILTERS,
+    )
 
 @app.route("/testimonials")
 def testimonials():
